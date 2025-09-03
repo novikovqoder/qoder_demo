@@ -4,24 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dynalist Clone</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="app">
-        <header class="header">
-            <h1>📝 Dynalist Clone</h1>
-            <button id="add-root-item" class="btn btn-primary">
-                ➕ Добавить элемент
-            </button>
+    <div class="container">
+        <header>
+            <h1>Dynalist Clone</h1>
+            <p>Создавайте структурированные списки и заметки</p>
         </header>
         
-        <main class="main">
-            <div id="list-container" class="list-container">
-                <!-- Здесь будет отображаться список -->
-            </div>
-        </main>
+        <div class="toolbar">
+            <button id="addRootItem" class="btn btn-primary">+ Добавить элемент</button>
+            <button id="expandAll" class="btn btn-secondary">Развернуть все</button>
+            <button id="collapseAll" class="btn btn-secondary">Свернуть все</button>
+        </div>
+        
+        <div id="itemsList" class="items-list">
+            <!-- Элементы списка будут загружены динамически -->
+        </div>
+        
+        <div class="loading" id="loading">
+            Загрузка...
+        </div>
+        
+        <div class="error" id="error" style="display: none;">
+            <span id="errorMessage"></span>
+            <button onclick="this.parentElement.style.display='none'">×</button>
+        </div>
     </div>
-
+    
     <script src="script.js"></script>
 </body>
 </html>
