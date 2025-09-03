@@ -122,16 +122,21 @@ app.put('/api/items/:id', async (req, res) => {
 
 app.delete('/api/items/:id', async (req, res) => {
     try {
+        console.log('DELETE запрос для ID:', req.params.id);
         const data = await loadData();
+        console.log('Данные загружены, количество items:', data.items.length);
         const removed = removeItemById(data.items, req.params.id);
+        console.log('Результат удаления:', removed ? 'успешно' : 'элемент не найден');
         
         if (removed) {
             await saveData(data);
+            console.log('Данные сохранены');
             res.json({ success: true });
         } else {
             res.status(404).json({ error: 'Элемент не найден' });
         }
     } catch (error) {
+        console.error('Ошибка удаления:', error);
         res.status(500).json({ error: 'Ошибка удаления элемента' });
     }
 });
@@ -168,6 +173,7 @@ async function start() {
     await ensureDataDir();
     app.listen(PORT, () => {
         console.log(`Сервер запущен на http://localhost:${PORT}`);
+        console.log('Сервер готов к обработке запросов');
     });
 }
 
